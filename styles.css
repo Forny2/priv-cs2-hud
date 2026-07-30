@@ -1,0 +1,434 @@
+:root {
+  --bg: #071550;
+  --panel: #18293C;
+  --panel-mid: #223F72;
+  --accent-yellow: #F4E23B;
+  --live-red: #E04A49;
+  --text-hi: #ECF4F5;
+  --text-lo: #A7B1BE;
+  --hp-green: #8BE65A;
+  --hp-red: #E04A49;
+
+  --team-a: #fadf96;
+  --team-b: #97d0fb;
+
+  --team-a-darkset: #2b2412;
+  --team-b-darkset: #151f2b; 
+
+  --team-a-darker: #856d38ff;
+  --team-b-darker: #30496bff;
+
+  --team-text: #232323;
+                            
+  --teamALogoCol: #e3012e;
+  --teamBLogoCol: #fff93c;        
+}
+
+* { margin:0; padding:0; box-sizing:border-box; border-radius:0 !important; }
+
+@font-face {
+  font-family: 'ESL-Legend-Light';
+  src: url('https://esl.com/wp-content/uploads/2019/01/legend-light.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'ESL-Legend-Bold';
+  src: url('https://esl.com/wp-content/uploads/2019/01/legend-bold.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'ESL-Legend-Regular';
+  src: url('https://esl.com/wp-content/uploads/2019/01/legend-regular.woff') format('woff');
+}
+
+html, body {
+  font-family: 'ESL-Legend-Regular';
+  width: 100%;
+  height: 100%;
+
+  background:transparent;
+  overflow:hidden;
+
+  color:var(--text-hi);
+}
+
+.hud-root {
+  padding: 24px;
+
+  position: absolute;
+  width: 2560px;
+  height: 1440px;
+  transform-origin: top left;
+}
+
+/* Top-left map/veto strip */
+.veto-strip {
+  width: 600px;
+ 
+  padding: 1px;
+
+  font-size: 26px;
+  font-family: 'ESL-Legend-Bold';
+
+  position: absolute;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  background: var(--bg);
+}
+.veto-strip .cur { color:var(--text-hi); }
+.veto-strip .arrow { color:var(--text-lo); font-size:12px; }
+.veto-strip .dim { color:var(--text-lo); }
+
+/* Top-center scoreboard - single unified bar like reference */
+.scoreboard {
+  position: absolute;
+  left: 50%;
+  width: 600px;
+  transform: translate(-50%, 0%);
+}
+
+.tourney-bar {
+  font-family: 'ESL-Legend-Bold';
+  font-size: 26px;
+  font-weight: 700;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+  background: var(--bg);
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.score-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 100%;
+  background: var(--bg);
+  position: relative;
+
+  font-family: 'ESL-Legend-Bold';
+  font-size: 68px;
+
+  margin-top: 8px;
+  padding: 8px;
+}
+
+.score {
+  width: 50px;
+  text-align: center;
+
+  margin-bottom: -8.1px;
+}
+
+.result {
+  font-size: 20px;
+}
+
+.result.w {
+  color: var(--hp-green);
+}
+
+.result.l {
+  color: var(--live-red);
+}
+
+.score.a {
+  border-bottom: 8px solid var(--team-a);
+}
+
+.score.b {
+  width: 42px;
+  border-bottom: 8px solid var(--team-b);
+}
+
+.site-box {
+  display: flex;
+  align-items: stretch;
+}
+
+.site-square {
+  width: 84px;
+  height: 84px;
+
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-display-holder.a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+
+  margin-right: 40px;
+  
+  height: 84px;
+}
+
+.map-display-holder.b {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+
+  margin-left: 40px;
+  
+  height: 84px;
+}
+
+.map-display {
+  background-color: rgba(255, 255, 255, 0.5);
+
+  height: 16px;
+  aspect-ratio: 1;
+}
+
+.map-display.a {
+  background-color: rgba(255, 255, 255);
+  box-shadow: 0 0 10px 1px rgba(255, 255, 255, 1);
+
+  height: 16px;
+  aspect-ratio: 1;
+}
+
+.site-square img, .site-square svg {
+  width: 84px;
+  height: 84px;
+}
+
+.site-square.a {
+  background-color: var(--teamALogoCol);
+}
+
+.site-square.b {
+  background-color: var(--teamBLogoCol);
+}
+
+.center-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 120px;
+} 
+
+.round-line {
+  font-family: 'ESL-Legend-Regular';
+  font-size: 26px;
+
+  color: #fff;
+}
+
+.timer-line {
+  font-family: 'ESL-Legend-Bold';
+  font-size: 44px;
+
+  color: #fff;
+}
+
+.player-cam {
+  background: linear-gradient(
+    150deg,
+    var(--team-a-darkset) 0%,
+    var(--team-a-darker) 100%
+  );
+  width: 600px;
+  height: 55px;
+
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 0%);
+
+  padding-left: 12px;
+  padding-right: 12px;
+
+  display: flex;
+  justify-content: space-between;
+
+  bottom: 10px;
+}
+
+.player-cam-name {
+  font-family: 'ESL-Legend-Bold';
+  font-size: 45px;
+}
+
+.player-cam-health {
+  font-family: 'ESL-Legend-Bold';
+  font-size: 45px;
+}
+
+/* Player roster panels */
+.roster { position:absolute; bottom:40%; display:flex; flex-direction:column; gap:2px; width:430px; }
+.roster.left { left:24px; }
+.roster.right { right:24px; }
+
+.team-label {
+  font-size: 28px;
+  font-family: 'ESL-Legend-Bold';
+  
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.roster.left .team-label {
+  background-color: var(--team-a);
+  color: var(--team-text);
+  border-right: 3px solid var(--team-a-darker);
+}
+
+.roster.right .team-label {
+  background-color: var(--team-b);
+  color: var(--team-text);
+  border-left: 3px solid var(--team-b-darker);
+
+
+  margin-left: auto;
+  text-align: right;
+}
+
+.p-row {
+  position: relative;
+  overflow: hidden;
+  height: 100px;
+  display: flex;
+  align-items: center;
+
+  background: linear-gradient(
+    150deg,
+    var(--team-a-darkset) 0%,
+    var(--team-a-darker) 100%
+  );
+
+  font-size: 24px;
+  padding: 8px;
+}
+
+.p-row.right {
+   background: linear-gradient(
+    150deg,
+    var(--team-b-darker) 0%,
+    var(--team-b-darkset) 100%
+  );
+}
+
+.p-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.05; /* transparency */
+  z-index: 0;
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("images/grid.png");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+
+    opacity: 0.05;
+    z-index: 0;
+}
+
+.p-icon {
+  width: 20px;
+  height: 20px;
+
+  image-rendering: optimizeQuality;
+}
+
+.roster.right .p-row { flex-direction:row-reverse; }
+
+.p-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width:0;
+}
+.roster.right .p-info { text-align:right; }
+
+.p-name {
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.7)); 
+}
+
+.p-stats-line { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-lo); margin-top:2px; }
+.roster.right .p-stats-line { justify-content:flex-end;}
+
+.p-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.p-health {
+  font-family: 'ESL-Legend-Bold';
+  font-size: 60px;
+
+  padding-left: 270px;
+  padding-bottom: 40px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.p-health.right {
+  padding-right: 270px;
+  padding-left: 0px;
+}
+
+.p-money {
+  color:var(--hp-green);
+}
+
+.p-weapon { width:70px; display:flex; align-items:center; justify-content:center; font-size:9px; color:var(--text-lo); text-transform:uppercase; letter-spacing:0.5px; flex-shrink:0; }
+
+.p-hp-block { width:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 10px; flex-shrink:0; }
+.p-hp-num { font-size:20px; font-weight:800; line-height:1; }
+.p-armor-num { font-size:10px; color:var(--text-lo); margin-top:2px; }
+
+.dead-strip { position:absolute; inset:0; background:rgba(0,0,0,0.8); display:none; align-items:center; justify-content:center; font-size:11px; letter-spacing:2px; color:var(--live-red); font-weight:700; }
+.p-row.dead .dead-strip { display:flex; }
+
+.bomb-row {
+  margin-top: 4px;
+
+  width: 700px;
+  height: 8px;
+  background-color: var(--live-red);
+
+  display: none; /* toggled to block by hud.js when bomb is planted */
+  transition: width 0.05s linear;
+}
+
+.c4 {
+  width: 80px;
+  height: 68px;
+
+  display: none;
+}
+
+.c4.defused {
+  display: none;
+}

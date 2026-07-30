@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CS2 1v1 Broadcast HUD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="hud-root">
+
+    <div class="veto-strip">
+      <div class="grid-bg"></div>
+      <span class="cur" id="map-current">NUKE</span>
+      <span class="arrow">&#9656;</span>
+      <span class="dim" id="map-next1">INFERNO</span>
+      <span class="arrow">&#9656;</span>
+      <span class="dim" id="map-next2">MIRAGE</span>
+    </div>
+
+    <div class="scoreboard">
+      <div class="grid-bg"></div>
+
+      <div class="tourney-bar">
+        <div class="tourney-name" id="tourney-name">FORN CUP 2026</div>
+        <div class="tourney-stage" id="tourney-stage">OPENING MATCH | GROUP STAGE</div>
+      </div>
+
+      <div class="score-row">
+        <div class="grid-bg"></div>
+
+        <div class="site-box a">
+          <div class="site-square a" id="Z-logo">
+            <img src="images/teamA.png">
+          </div>
+        </div>
+
+        <span class="map-display-holder a">
+          <div class="map-display"></div>
+          <div class="map-display"></div>
+        </span>
+
+        <span class="score a" id="a-score">0</span>
+
+        <div class="center-info">
+          <img class="c4" src="images/c4_planted.webp"/>
+          <img class="c4 defused" src="images/c4_defused.webp"/>
+          <div class="round-line" id="round-num">ROUND 0</div>
+          <div class="timer-line" id="timer">1:55</div>
+        </div>
+
+        <span class="score b" id="b-score">0</span>
+
+        <span class="map-display-holder b">
+          <div class="map-display"></div>
+          <div class="map-display"></div>
+        </span>
+
+        <div class="site-box b">
+          <div class="site-square b" id="b-logo">
+            <img src="images/teamB.png">
+          </div>
+        </div>
+      </div>
+
+      <div class="bomb-row"></div>
+    </div>
+
+    <div class="bomb-banner" id="bomb-banner">BOMB PLANTED</div>
+
+    <!-- LEFT ROSTER = CT side, player index 0 -->
+    <div class="roster left">
+      <div class="team-label" id="left-label">TEAM HENRY</div>
+
+      <div class="p-row">
+        <div class="grid-bg"></div>
+
+        <div class="p-stats">
+          <span class="p-name">ROPZ</span>
+
+          <div class="p-info">
+            <img class="p-icon" src="images/kill.png"><span>0</span>
+            <img class="p-icon" src="images/skull.png"><span>0</span>
+          </div>
+
+          <span class="p-money">$1,000</span>
+        </div>
+
+        <span class="p-health">100</span>
+      </div>
+    </div>
+
+    <div class="roster right">
+      <div class="team-label" id="right-label">TEAM LARS</div>
+
+      <div class="p-row right">
+        <div class="grid-bg"></div>
+
+        <div class="p-data">
+          <span class="p-name">ROPZ</span>
+
+          <div class="p-info">
+            <img class="p-icon" src="images/kill.png"><span>0</span>
+            <img class="p-icon" src="images/skull.png"><span>0</span>
+          </div>
+
+          <span class="p-money">$1,000</span>
+        </div>
+
+        <span class="p-health right">100</span>
+      </div>
+    </div>
+
+    <div class="player-cam">
+      <div class="grid-bg"></div>
+      <div class="player-cam-name" id="cam-name">LARS</div>
+      <div class="player-cam-health" id="cam-health">100</div>
+    </div>
+  </div>
+
+  <script src="hud.js"></script>
+</body>
+
+</html>
